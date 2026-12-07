@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de Royalties Musicais | Seu Dinheiro Retido no ECAD</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0b0f17;
+      color: #f3f4f6;
+      line-height: 1.65;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+    .top-alert {
+      background: #b91c1c;
+      color: #ffffff;
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .top-alert span {
+      background: #ffffff;
+      color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin: 0 4px;
+      font-weight: 800;
+    }
+    header {
+      padding: 58px 0 52px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      background: radial-gradient(circle at top left, rgba(245, 185, 66, 0.08), transparent 55%);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(245, 185, 66, 0.15);
+      color: #f5b942;
+      border: 1px solid rgba(245, 185, 66, 0.4);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 2.55rem;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      color: #ffffff;
+      max-width: 820px;
+    }
+    h1 strong { color: #f5b942; }
+    .hero-text {
+      font-size: 1.08rem;
+      color: #d1d5db;
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+    .split-box {
+      background: #131a26;
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 28px;
+      max-width: 820px;
+    }
+    .split-item {
+      margin-bottom: 12px;
+      font-size: 1rem;
+      color: #f3f4f6;
+    }
+    .split-item:last-child { margin-bottom: 0; }
+    .split-item strong { color: #f5b942; }
+    .sub-list {
+      margin-top: 8px;
+      margin-left: 18px;
+      color: #d1d5db;
+      font-size: 0.96rem;
+    }
+    .sub-list li {
+      margin-bottom: 6px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .btn-gold {
+      display: inline-block;
+      text-align: center;
+      background: #f5b942;
+      color: #0b0f17;
+      font-weight: 800;
+      font-size: 1.06rem;
+      padding: 18px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(245, 185, 66, 0.25);
+    }
+    .btn-gold:hover { background: #e0a32b; }
+    .btn-whats {
+      display: inline-block;
+      text-align: center;
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.28);
+      font-weight: 600;
+      font-size: 0.98rem;
+      padding: 17px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .btn-whats:hover { border-color: #22c55e; background: rgba(34,197,94,0.1); }
+    .micro { font-size: 0.85rem; color: #9ca3af; }
+    section { padding: 58px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    h2 { font-size: 1.9rem; margin-bottom: 14px; color: #ffffff; }
+    .lead { color: #d1d5db; font-size: 1.05rem; margin-bottom: 30px; max-width: 800px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: #131a26;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .card span { color: #f5b942; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 8px; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 10px; color: #ffffff; }
+    .card p { font-size: 0.95rem; color: #9ca3af; }
+    .alert-box {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 30px;
+    }
+    .alert-box h3 { color: #fca5a5; margin-bottom: 10px; font-size: 1.25rem; }
+    .alert-box p { color: #f3f4f6; font-size: 1.02rem; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .item {
+      background: #182232;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .item h4 { color: #f5b942; margin-bottom: 8px; font-size: 1.05rem; }
+    .item p { color: #d1d5db; font-size: 0.95rem; }
+    .case {
+      background: #131a26;
+      border-left: 4px solid #f5b942;
+      border-radius: 8px;
+      padding: 28px 32px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .case strong { color: #f5b942; display: block; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; }
+    .case p { color: #f3f4f6; font-size: 1.05rem; }
+    .offer-card {
+      background: #131a26;
+      border: 2px solid #f5b942;
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .consult-card {
+      background: #182232;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price { font-size: 2.7rem; font-weight: 800; color: #f5b942; margin: 16px 0; }
+    .offer-list { list-style: none; margin-bottom: 24px; }
+    .offer-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.95rem; }
+    .btn-green {
+      display: block;
+      text-align: center;
+      background: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 17px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .btn-green:hover { background: #16a34a; }
+    .float-wa {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #22c55e;
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    footer { padding: 36px 0 80px; text-align: center; color: #9ca3af; font-size: 0.85rem; }
+    @media (max-width: 820px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 1.95rem; }
+      .btn-gold, .btn-whats { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-alert">
+    ATENÇÃO ARTISTAS E PRODUTORES: Créditos retidos no ECAD referentes a 2021 vencem definitivamente em <span>31/12/2026</span>.
+  </div>
+
+  <header>
+    <div class="container">
+      <span class="badge">Guia Prático de Direitos Musicais</span>
+      <h1>Sua música tocou, mas o dinheiro pode estar <strong>travado no ECAD</strong> esperando você.</h1>
+      <p class="hero-text">
+        Colocar a música apenas em uma distribuidora digital não garante que você receba pelos direitos de execução pública (quando a faixa toca em rádios, TV, lojas, eventos, plataformas digitais, etc.). Na distribuição feita pelo ECAD para músicas gravadas, o valor se divide em duas partes:
+      </p>
+
+      <div class="split-box">
+        <div class="split-item">
+          <strong>Direito Autoral (2/3 ou 66,67%):</strong> vai para quem criou a composição (letra e/ou melodia).
+        </div>
+        <div class="split-item">
+          <strong>Direito Conexo (1/3 ou 33,33%):</strong> vai para quem participou da gravação em si:
+          <ul class="sub-list">
+            <li><strong>Com músicos acompanhantes cadastrados:</strong> 41,70% para o Intérprete, 41,70% para o Produtor Fonográfico (quem financiou ou viabilizou a gravação) e 16,60% para os Músicos Executantes.</li>
+            <li><strong>Sem músicos cadastrados:</strong> 50% para o Intérprete e 50% para o Produtor Fonográfico.</li>
+          </ul>
+        </div>
+        <div class="split-item" style="margin-top: 12px; color: #f5b942; font-weight: 600;">
+          Se faltar cadastro ou houver erro no registro da obra ou da gravação, a sua parte pode ficar retida.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a href="COLOQUE_AQUI_SEU_LINK_DO_CHECKOUT_KIWIFY" class="btn-gold">QUERO O MAPA COMPLETO POR R$ 19,70</a>
+        <a href="https://wa.me/5511994362122?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Mapa%20de%20Royalties%20Musicais%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" class="btn-whats">Falar com a equipe no WhatsApp</a>
+      </div>
+      <p class="micro">Acesso imediato em PDF • Pagamento único e seguro via Kiwify • Garantia de 7 dias</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2>Por que a maioria dos artistas independentes perde dinheiro?</h2>
+      <p class="lead">Ter a música tocando nas plataformas digitais, rádio, TV ou shows não garante que o dinheiro vai cair na sua conta. Se você não tiver o vínculo correto nas associações de música, o ECAD até arrecada esse valor, mas bloqueia o pagamento como crédito retido.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span>Bloqueio 01</span>
+          <h3>Confiar só na distribuidora</h3>
+          <p>Empresas como ONErpm, DistroKid e CD Baby pagam apenas os plays do streaming. Elas não recolhem direitos de execução pública nem resolvem pendências de cadastro no ECAD.</p>
+        </div>
+        <div class="card">
+          <span>Bloqueio 02</span>
+          <h3>Esquecer uma das frentes</h3>
+          <p>Em uma música gravada, o pagamento se divide em Direito Autoral (66,67%) e Direito Conexo (33,33%). Cadastrar apenas a composição (obra) ou apenas a gravação (ISRC) faz você deixar dinheiro na mesa.</p>
+        </div>
+        <div class="card">
+          <span>Bloqueio 03</span>
+          <h3>Erros de digitação e ISRC</h3>
+          <p>Nomes artísticos escritos de formas diferentes, músicas duplicadas ou esquecer de preencher quem é o intérprete, o produtor fonográfico e o músico bloqueiam o repasse.</p>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <h3>Atenção ao Prazo Fatal de 5 Anos</h3>
+        <p>O dinheiro retido no ECAD tem validade de 5 anos (contados a partir de 1º de janeiro do ano seguinte ao da distribuição). Os valores referentes a <strong>2021 vencem definitivamente agora no dia 31/12/2026</strong>. Passou dessa data, o dinheiro vai para outros titulares e não pode mais ser resgatado, e o mesmo acontece com os anos seguintes, um após o outro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>O que você vai encontrar dentro da apostila</h2>
+      <p class="lead">Um material direto ao ponto, pensado para compositores, intérpretes, beatmakers, produtores musicais, músicos executantes, selos e herdeiros.</p>
+
+      <div class="grid-2">
+        <div class="item">
+          <h4>1. Divisão Exata: Direito Autoral vs. Conexo</h4>
+          <p>Entenda como funcionam os 2/3 da composição e como o 1/3 da gravação é dividido entre os titulares, além do papel das 7 associações ligadas ao ECAD (como a SBACEM).</p>
+        </div>
+        <div class="item">
+          <h4>2. Regras de Música ao Vivo e Audiovisual</h4>
+          <p>Veja por que shows ao vivo pagam apenas a parte autoral e o que entra na distribuição de TV e trilhas por meio da cue-sheet (sem incluir jingles e vinhetas).</p>
+        </div>
+        <div class="item">
+          <h4>3. Principais Bloqueios que Retêm Royalties</h4>
+          <p>Identifique falhas comuns que travam o pagamento, como pendências de filiação, músicas duplicadas, diferenças de percentuais e erros no preenchimento do ISRC.</p>
+        </div>
+        <div class="item">
+          <h4>4. Checklist de Diagnóstico Rápido</h4>
+          <p>Um roteiro prático para checar se o seu catálogo está exposto e precisa de uma análise profissional antes que os prazos prescrevam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="case">
+        <strong>Na Prática • Caso Real</strong>
+        <p>“Uma artista independente nem imaginava que existiam créditos retidos e tinha valores parados por falta de regularização cadastral como profissional da música. Após corrigir o registro na associação, o valor retido foi liberado com atualização monetária em cerca de 2 meses.”</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Escolha o próximo passo para proteger seu catálogo</h2>
+      <p class="lead">Comece entendendo o mapa completo dos seus direitos ou fale diretamente com a nossa equipe se já quiser uma análise do seu repertório.</p>
+
+      <div class="grid-2">
+        <div class="offer-card">
+          <div>
+            <span class="badge">Acesso Imediato • PDF</span>
+            <h3 style="font-size:1.4rem; color:#fff;">Apostila: Mapa de Royalties Musicais</h3>
+            <div class="price">R$ 19,70</div>
+            <ul class="offer-list">
+              <li>✓ Explicação completa de Direito Autoral (2/3) e Conexo (1/3)</li>
+              <li>✓ Lista oficial das 7 associações do sistema ECAD</li>
+              <li>✓ Mapeamento dos principais bloqueios cadastrais</li>
+              <li>✓ Checklist de diagnóstico do seu catálogo</li>
+              <li>✓ Canal direto com a nossa equipe dentro do material</li>
+            </ul>
+          </div>
+          <a href="COLOQUE_AQUI_SEU_LINK_DO_CHECKOUT_KIWIFY" class="btn-gold" style="width:100%;">COMPRAR AGORA POR R$ 19,70</a>
+        </div>
+
+        <div class="consult-card">
+          <div>
+            <span class="badge">Atendimento Personalizado</span>
+            <h3 style="font-size:1.4rem; color:#fff; margin-bottom:16px;">Já tem catálogo lançado e quer auditoria profissional?</h3>
+            <p style="color:#9ca3af; margin-bottom: 20px;">Se você é artista, produtor, beatmaker ou selo com várias faixas lançadas e não quer perder tempo lidando com a burocracia das associações, a nossa equipe realiza o levantamento técnico e a regularização cadastral do seu repertório.</p>
+            <ul class="offer-list">
+              <li>✓ Rastreamento de obras e fonogramas no sistema</li>
+              <li>✓ Identificação de divergências de ISRC e titularidade</li>
+              <li>✓ Prioridade para créditos próximos da prescrição</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5511994362122?text=Ol%C3%A1!%20Tenho%20cat%C3%A1logo%20lan%C3%A7ado%20e%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20profissional%20de%20cr%C3%A9ditos%20no%20ECAD." target="_blank" class="btn-green">SOLICITAR ANÁLISE PELO WHATSAPP</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Mapa de Royalties Musicais • Gestão e Auditoria de Catálogo Musical</p>
+      <p style="margin-top:6px;">Conteúdo informativo atualizado conforme o Regulamento de Distribuição do ECAD. Não garante a existência prévia de valores retidos.</p>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5511994362122?text=Ol%C3%A1!%20Estou%20na%20p%C3%A1gina%20do%20Mapa%20de%20Royalties%20Musicais%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" class="float-wa">WhatsApp • Tirar Dúvida</a>
+
+</body>
+</html>
